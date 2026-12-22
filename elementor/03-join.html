@@ -1,3 +1,4 @@
+<!-- 22 Dec 2026: ClubRight. BASE is the ClubRight SetupProspectiveMembership link. Offer plans (Monthly 3 month, Plus 12 month, Off Peak 12 month) carry promoCode=Save50 so the January price applies at the checkout. Off Peak monthly and day pass at full price. -->
 <!-- ============================================================
      BasicGym - JOIN  (basicgym.co.uk/join/)
      30 Oct 2026, SAVE50 (replaces BACK26):
@@ -191,13 +192,11 @@
       <div class="hero-inner">
         <span class="eyebrow"><span class="dot"></span>Join &middot; Riverside Retail Park, Nottingham</span>
         <h1 class="display">Two minutes,<br><span class="orange">then you are in.</span>
-          <span class="sub">Enter your details, then set up your Direct Debit on the secure checkout. Monthly plans have no contract and you can cancel with 30 days&rsquo; notice.</span>
+          <span class="sub">Enter your details, then create your account and pay on the secure checkout. In January, Monthly has a 3 month minimum, then you can cancel with 30 days&rsquo; notice.</span>
         </h1>
         <div class="pills">
-          <span class="pill"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 from 101 reviews</span>
           <span class="pill"><span class="dot"></span> Open 24/7 on Plus &amp; Monthly</span>
           <span class="pill"><span class="dot"></span> 650 free parking</span>
-          <span class="pill"><span class="dot"></span> 120 classes a week</span>
         </div>
       </div>
     </div>
@@ -211,10 +210,10 @@
           <div class="fhead">
             <div class="ftag" id="planTag">Membership</div>
             <div class="fprice" id="planPrice">&pound;17.99<small> a month and up</small></div>
-            <div class="fthen" id="planThen">Four plans &middot; no contract on monthly &middot; every class included</div>
+            <div class="fthen" id="planThen">Four plans &middot; every class included</div>
           </div>
 
-          <div class="codebar" id="offerBar" data-bg-when="live" hidden>Enter code <b data-bg-code>SAVE50</b> at the checkout and your first month is half price. On the 12 month plans the joining fee is waived too.</div>
+          <div class="codebar" id="offerBar" data-bg-when="live" hidden>January offer: half price first month and no joining fee on Monthly and the 12 month plans.</div>
           <div class="codebar" data-bg-when="closed" hidden>Standard prices apply right now.</div>
 
           <form id="bgJoinForm" novalidate>
@@ -241,8 +240,8 @@
             <div class="err" id="bgErr">Please fill in all fields correctly.</div>
             <a class="changeplan" href="/membership/">Change plan</a>
             <div class="trust-line">
-              Secure Direct Debit set-up on the next step.<br>
-              <b>No contract on the monthly plans.</b> Cancel with 30 days&rsquo; notice.
+              Secure card payment, then Direct Debit, on the next step.<br>
+              <b>3 month minimum on Monthly in January.</b> Then cancel with 30 days&rsquo; notice.
             </div>
           </form>
         </div>
@@ -252,11 +251,11 @@
           <h2 class="h2 display">Everything, on every plan.</h2>
           <p class="lead">No upsells, no add-ons. Whichever plan you pick you get the full gym and the service that comes with it.</p>
           <ul class="ticks">
-            <li><span class="mk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> 120 classes a week, all included</li>
+            <li><span class="mk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Every class included</li>
             <li><span class="mk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Every training zone, 10,000 sq ft</li>
             <li><span class="mk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> 650 free parking spaces on site</li>
             <li><span class="mk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> 24 hour access on Plus and Monthly</li>
-            <li><span class="mk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> No contract on the monthly plans</li>
+            <li><span class="mk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> No joining fee in January on Monthly and 12 month plans</li>
           </ul>
           <div class="plangrid">
             <div class="row" data-plan-row="year-offpeak"><span>Off Peak &middot; 12 month</span><b>&pound;17.99</b></div>
@@ -265,7 +264,7 @@
             <div class="row" data-plan-row="month-plus"><span>Monthly</span><b>&pound;27.99</b></div>
             <div class="row" data-plan-row="daypass"><span>Day pass</span><b>&pound;9.99</b></div>
           </div>
-          <p class="foot-note">Joining fee &pound;9.99 on the 12 month plans and &pound;14.99 on the monthly plans, charged once. Full breakdown on the <a href="/membership/">membership page</a>.</p>
+          <p class="foot-note">No joining fee in January on Monthly and the 12 month plans. Off Peak monthly has a &pound;14.99 joining fee, charged once. Full breakdown on the <a href="/membership/">membership page</a>.</p>
         </div>
 
       </div>
@@ -277,26 +276,28 @@
 <script>
 (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyfvG7itqRHs_XShGnAMzV0Yvev2_B2DRVIS3f5tfqmhsZ9ilTu1nI3qkhhxHb1rdM9/exec';
-  var BASE = 'https://secure.ashbournemanagement.co.uk/signup/membership?ownerGroup=GREN2&branchID=1684&ProductListID=';
+  var BASE = 'https://basicgym.clubright.co.uk/MemberArea/SetupProspectiveMembership/';
 
-  /* plan key from the membership page -> Ashbourne product + card copy */
+  /* plan key from the membership page -> ClubRight plan + card copy */
   var PLANS = {
-    'year-offpeak': { id:'16209', name:'Off Peak &middot; 12 month', price:'&pound;17.99', then:'12 month term &middot; &pound;9.99 joining fee &middot; gym 10am to 4pm',
-                      today:9.00,  offer:'Your first month is <b>&pound;9.00</b> instead of &pound;17.99, and there is no joining fee.' },
-    'year-plus'   : { id:'16211', name:'Plus &middot; 12 month',     price:'&pound;24.99', then:'12 month term &middot; &pound;9.99 joining fee &middot; 24/7 access',
+    'year-offpeak': { id:'6b1be22a7638d4b4b4337e30', promo:true, name:'Off Peak &middot; 12 month', price:'&pound;17.99', then:'12 month term &middot; no joining fee in January &middot; gym 10am to 4pm',
+                      today:8.99, offer:'Your first month is <b>&pound;8.99</b> instead of &pound;17.99, and there is no joining fee.' },
+    'year-plus'   : { id:'6b23acc9a01b0136c76d324b', promo:true, name:'Plus &middot; 12 month',     price:'&pound;24.99', then:'12 month term &middot; no joining fee in January &middot; 24/7 access',
                       today:12.50, offer:'Your first month is <b>&pound;12.50</b> instead of &pound;24.99, and there is no joining fee.' },
-    'month-start' : { id:'16210', name:'Off Peak &middot; monthly',  price:'&pound;21.99', then:'1 month rolling &middot; &pound;14.99 joining fee &middot; gym 10am to 4pm',
-                      today:25.99, offer:'Your first month is <b>&pound;11.00</b> instead of &pound;21.99. The &pound;14.99 joining fee still applies.' },
-    'month-plus'  : { id:'14357', name:'Monthly',                    price:'&pound;27.99', then:'1 month rolling &middot; &pound;14.99 joining fee &middot; 24/7 access',
-                      today:28.99, offer:'Your first month is <b>&pound;14.00</b> instead of &pound;27.99. The &pound;14.99 joining fee still applies.' },
-    'daypass'     : { id:'16208', name:'Day pass',                   price:'&pound;9.99',  then:'One day access &middot; no joining fee &middot; no membership',
+    'month-start' : { id:'6b1acac5856e255c90ed4c3a', name:'Off Peak &middot; monthly',  price:'&pound;21.99', then:'1 month rolling &middot; &pound;14.99 joining fee &middot; gym 10am to 4pm',
+                      today:36.98, offer:null },
+    'month-plus'  : { id:'6b23a153a01b0136c7c067ec', promo:true, name:'Monthly',                    price:'&pound;27.99', then:'3 month minimum, then rolling &middot; no joining fee in January &middot; 24/7 access',
+                      today:14.00, offer:'Your first month is <b>&pound;14.00</b> instead of &pound;27.99, and there is no joining fee.' },
+    'daypass'     : { id:'6b1acb8a335e38b78b77a0d7', name:'Day pass',                   price:'&pound;9.99',  then:'One day access &middot; no joining fee &middot; no membership',
                       today:9.99,  offer:null }
   };
 
   var raw  = new URLSearchParams(location.search).get('plan');
   var plan = (raw && PLANS[raw]) ? raw : null;
   var cfg  = plan ? PLANS[plan] : null;
-  var ASH  = BASE + (cfg ? cfg.id : PLANS['month-plus'].id);
+  var PROMO = 'Save50';
+  var pick = cfg || PLANS['month-plus'];
+  var ASH  = BASE + pick.id + (pick.promo ? '?promoCode=' + PROMO : '');
 
   /* reflect the chosen plan in the form card and highlight it in the list */
   if (cfg) {
@@ -312,7 +313,7 @@
     /* SAVE50: plan specific offer line, or no offer bar on the day pass */
     var bar = document.getElementById('offerBar');
     if (bar && cfg.offer) {
-      bar.innerHTML = 'Enter code <b data-bg-code>SAVE50</b> at the checkout. ' + cfg.offer;
+      bar.innerHTML = 'January offer. ' + cfg.offer;
     } else if (bar) {
       bar.setAttribute('data-bg-when', 'never');
       bar.hidden = true;
