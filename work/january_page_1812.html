@@ -1,0 +1,242 @@
+<!-- BasicGym /january/ landing page. Paste into one Elementor HTML widget on an Elementor Canvas page. Footer is the separate block in january_footer.html -->
+<style>
+.bgj{--o:#FF6600;--d:#0E0E0E;--g:#F4F3F1;--t:#141414;--m:#5f5f5f;font-family:'Hanken Grotesk',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);background:#fff;-webkit-font-smoothing:antialiased}
+.bgj *{box-sizing:border-box;margin:0;padding:0}
+.bgj a{text-decoration:none}
+.bgj .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.bgj .nav{background:var(--d);position:sticky;top:0;z-index:50;border-bottom:1px solid #222}
+.bgj .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.bgj .nav img{height:30px;width:auto;display:block}
+.bgj .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--o);color:#fff;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:8px;padding:15px 26px;font-size:15px;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.bgj .btn:hover{background:#e65c00;transform:translateY(-1px)}
+.bgj .btn.sm{padding:10px 18px;font-size:13px}
+.bgj .btn.dark{background:var(--d)}
+.bgj .btn.dark:hover{background:#000}
+.bgj .btn.line{background:#fff;color:var(--t);border:1.5px solid #ddd}
+.bgj .btn.line:hover{border-color:var(--t)}
+.bgj .hero{background:linear-gradient(90deg,rgba(14,14,14,.94) 0%,rgba(14,14,14,.82) 55%,rgba(14,14,14,.55) 100%),url('https://res.cloudinary.com/dcnabm5nc/image/upload/f_auto,q_auto,w_1600/v1782299262/basicgymstrength2_hxak4v.png') center/cover;color:#fff;padding:72px 0 80px}
+.bgj .hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center}
+.bgj .eyebrow{display:flex;align-items:center;gap:8px;color:var(--o);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+.bgj .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--o)}
+.bgj h1{font-weight:900;font-size:clamp(38px,6vw,64px);line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
+.bgj h1 span{color:var(--o);display:block}
+.bgj .lede{font-size:18px;line-height:1.55;color:#e8e8e8;margin:22px 0 28px;max-width:520px}
+.bgj .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.bgj .chip{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);border-radius:999px;padding:8px 14px;font-size:13px;color:#eee}
+.bgj .chip b{color:var(--o)}
+.bgj .badge{width:290px;height:290px;border-radius:50%;background:var(--o);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:0 auto;box-shadow:0 20px 60px rgba(255,102,0,.35)}
+.bgj .badge small{font-weight:800;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.bgj .badge strong{font-weight:900;font-size:96px;line-height:.9;letter-spacing:-.03em}
+.bgj .badge strong sup{font-size:40px;vertical-align:top;line-height:1.6}
+.bgj .badge em{font-style:normal;font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;line-height:1.3;margin-top:6px}
+.bgj .strip{background:var(--o);color:#fff}
+.bgj .strip .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.bgj .strip div.it{padding:18px 10px;text-align:center;font-weight:800;font-size:15px;letter-spacing:.02em;border-right:1px solid rgba(255,255,255,.3)}
+.bgj .strip div.it:last-child{border-right:0}
+.bgj section.blk{padding:72px 0}
+.bgj .kicker{color:var(--o);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.bgj h2{font-weight:900;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.01em;text-transform:uppercase;margin-bottom:12px}
+.bgj .sub{color:var(--m);font-size:16px;line-height:1.6;max-width:640px}
+.bgj .plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.bgj .plan{border:1.5px solid #e6e6e6;border-radius:16px;padding:28px;position:relative;background:#fff}
+.bgj .plan.pop{border-color:var(--o);box-shadow:0 18px 50px rgba(255,102,0,.14)}
+.bgj .tag{position:absolute;top:-12px;left:24px;background:var(--o);color:#fff;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.bgj .plan h3{font-weight:900;font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+.bgj .price{display:flex;align-items:baseline;gap:8px;margin:12px 0 4px}
+.bgj .price b{font-weight:900;font-size:52px;letter-spacing:-.03em}
+.bgj .price s{color:#999;font-size:20px}
+.bgj .then{color:var(--m);font-size:14px}
+.bgj .pill{display:inline-block;margin:14px 0 4px;background:#FFF1E8;color:#C24E00;border:1px solid #FFD2B3;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:5px 9px}
+.bgj .due{margin:14px 0 18px;padding-bottom:18px;border-bottom:1px solid #eee;font-size:14px;color:var(--m)}
+.bgj .due b{color:var(--t)}
+.bgj ul.ticks{list-style:none;margin-bottom:24px}
+.bgj ul.ticks li{position:relative;padding:6px 0 6px 26px;font-size:15px}
+.bgj ul.ticks li:before{content:"";position:absolute;left:2px;top:11px;width:10px;height:6px;border-left:2.5px solid var(--o);border-bottom:2.5px solid var(--o);transform:rotate(-45deg)}
+.bgj .plan .btn{width:100%}
+.bgj .small{font-size:13px;color:var(--m);line-height:1.6;margin-top:22px}
+.bgj .small a{color:var(--o);font-weight:700}
+.bgj .grey{background:var(--g)}
+.bgj .why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.bgj .card{background:#fff;border-radius:14px;padding:24px;border:1px solid #ebe9e6}
+.bgj .card .n{width:36px;height:36px;border-radius:50%;background:var(--o);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.bgj .card h4{font-weight:900;font-size:17px;text-transform:uppercase;margin-bottom:8px;letter-spacing:.01em}
+.bgj .card p{color:var(--m);font-size:15px;line-height:1.55}
+.bgj .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;counter-reset:s}
+.bgj .step{border-left:3px solid var(--o);padding:4px 0 4px 18px}
+.bgj .step h4{font-weight:900;font-size:16px;text-transform:uppercase;margin-bottom:6px}
+.bgj .step p{color:var(--m);font-size:15px;line-height:1.55}
+.bgj details{border-bottom:1px solid #e6e6e6;padding:18px 0}
+.bgj summary{cursor:pointer;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.01em;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.bgj summary::-webkit-details-marker{display:none}
+.bgj summary:after{content:"+";color:var(--o);font-size:22px;line-height:1}
+.bgj details[open] summary:after{content:"\2013"}
+.bgj details p{color:var(--m);font-size:15px;line-height:1.65;margin-top:10px;max-width:760px}
+.bgj .faq{margin-top:20px}
+.bgj .final{background:var(--d);color:#fff;text-align:center;padding:72px 0}
+.bgj .final h2{color:#fff}
+.bgj .final h2 span{color:var(--o)}
+.bgj .final p{color:#cfcfcf;margin:10px auto 26px;max-width:560px;font-size:16px;line-height:1.6}
+.bgj .sticky{display:none}
+@media(max-width:860px){
+.bgj .hero{padding:44px 0 56px}
+.bgj .hero .wrap{grid-template-columns:1fr;gap:30px}
+.bgj .badge{width:210px;height:210px}
+.bgj .badge strong{font-size:68px}
+.bgj .badge strong sup{font-size:28px}
+.bgj .badge small,.bgj .badge em{font-size:13px}
+.bgj .plans,.bgj .why,.bgj .steps{grid-template-columns:1fr}
+.bgj .plans{gap:30px}
+.bgj .plan.pop{order:-1}
+.bgj .strip .wrap{grid-template-columns:1fr}
+.bgj .strip div.it{border-right:0;border-bottom:1px solid rgba(255,255,255,.3);padding:12px}
+.bgj .strip div.it:last-child{border-bottom:0}
+.bgj section.blk{padding:52px 0}
+.bgj .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--d);padding:10px 14px;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+.bgj .sticky span{color:#fff;font-size:13px;line-height:1.3}
+.bgj .sticky span b{color:var(--o)}
+.bgj .final{padding-bottom:110px}
+}
+</style>
+
+<div class="bgj">
+
+<nav class="nav"><div class="wrap">
+<a href="https://basicgym.co.uk/"><img src="https://res.cloudinary.com/dcnabm5nc/image/upload/e_trim/v1782645760/Transparent_background_logos_oakfhz.png" alt="BasicGym"></a>
+<a class="btn sm" href="#plans">Join now</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<div class="eyebrow">January offer · Riverside Retail Park, Nottingham</div>
+<h1>Half price first month. <span>No joining fee.</span></h1>
+<p class="lede">Full Technogym kit, free parking right outside and a team that knows your name. Join online in a couple of minutes and start training today.</p>
+<a class="btn" href="#plans">Choose your plan &rarr;</a>
+<div class="chips">
+<div class="chip"><b>50%</b> off your first month</div>
+<div class="chip"><b>£0</b> joining fee</div>
+<div class="chip">3 month minimum</div>
+<div class="chip">Free parking</div>
+</div>
+</div>
+<div class="badge"><small>1st month</small><strong>50<sup>%</sup></strong><em>off and no<br>joining fee</em></div>
+</div></header>
+
+<div class="strip"><div class="wrap">
+<div class="it">Full Technogym equipment</div>
+<div class="it">Free parking outside</div>
+<div class="it">Trainers who help you for free</div>
+</div></div>
+
+<section class="blk" id="plans"><div class="wrap">
+<div class="kicker">January offer</div>
+<h2>Pick your plan</h2>
+<p class="sub">Same offer on both: half price first month, no joining fee, 3 month minimum. After that it rolls on monthly. Off Peak is 10am to 4pm. Monthly is 24 hour access.</p>
+
+<div class="plans">
+<div class="plan">
+<h3>Off Peak</h3>
+<div class="price"><b>£11.00</b><s>£21.99</s></div>
+<div class="then">First month, then £21.99 a month</div>
+<div class="pill">No joining fee · 3 month minimum</div>
+<div class="due">Total due today <b>£11.00</b></div>
+<ul class="ticks">
+<li>Gym access 10am to 4pm</li>
+<li>Unlimited classes</li>
+<li>Book classes 7 days ahead</li>
+<li>BasicGym app</li>
+<li>Free parking</li>
+</ul>
+<a class="btn line" data-plan="offpeak" href="#">Join Off Peak</a>
+</div>
+
+<div class="plan pop">
+<div class="tag">Most popular</div>
+<h3>Monthly</h3>
+<div class="price"><b>£14.00</b><s>£27.99</s></div>
+<div class="then">First month, then £27.99 a month</div>
+<div class="pill">No joining fee · 3 month minimum</div>
+<div class="due">Total due today <b>£14.00</b></div>
+<ul class="ticks">
+<li>24/7 gym access</li>
+<li>Unlimited classes</li>
+<li>Book classes 7 days ahead</li>
+<li>BasicGym app</li>
+<li>Free parking</li>
+</ul>
+<a class="btn dark" data-plan="monthly" href="#">Join Monthly</a>
+</div>
+</div>
+
+<p class="small">January offer for new members only. 50% off your first month and no joining fee on a 3 month minimum term, then your plan rolls on monthly at the price shown. Payments by Direct Debit. Full terms are on the <a href="https://basicgym.co.uk/club-rules/">club rules</a> page.</p>
+</div></section>
+
+<section class="blk grey"><div class="wrap">
+<div class="kicker">Why people join</div>
+<h2>A proper gym at a basic price</h2>
+<div class="why">
+<div class="card"><div class="n">1</div><h4>Free parking</h4><p>Free parking right outside at Riverside Retail Park. No hunting for a space after work.</p></div>
+<div class="card"><div class="n">2</div><h4>Full Technogym kit</h4><p>Cardio, free weights, a legs and glutes zone and a boxing area open to every member.</p></div>
+<div class="card"><div class="n">3</div><h4>A team that helps</h4><p>Staff who know your name and trainers who help you for free, even if you have never been to a gym before.</p></div>
+</div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+<div class="kicker">How it works</div>
+<h2>Join today, train today</h2>
+<div class="steps">
+<div class="step"><h4>Pick a plan</h4><p>Off Peak or Monthly. Both get half price first month and no joining fee.</p></div>
+<div class="step"><h4>Join online</h4><p>Create your account and set up payment. It takes a couple of minutes.</p></div>
+<div class="step"><h4>Come in</h4><p>We will show you round, set you up on the kit and give you a plan made for you.</p></div>
+</div>
+</div></section>
+
+<section class="blk grey"><div class="wrap">
+<div class="kicker">Before you join</div>
+<h2>Questions</h2>
+<div class="faq">
+<details><summary>Is there a joining fee?</summary><p>Not with the January offer. The joining fee is waived on both plans.</p></details>
+<details><summary>Is there a minimum term?</summary><p>Yes, 3 months. Your first month is half price, months two and three are at the normal monthly price, then your plan rolls on monthly and you can cancel with 30 days' notice.</p></details>
+<details><summary>What do I pay after the first month?</summary><p>£21.99 a month on Off Peak or £27.99 a month on Monthly.</p></details>
+<details><summary>What does Off Peak mean?</summary><p>Off Peak gives you the gym between 10am and 4pm. Monthly gives you 24 hour access. Classes are unlimited on both.</p></details>
+<details><summary>I have never been to a gym. Is that OK?</summary><p>That is who we love helping most. On your first visit we will show you round, set you up on the kit and give you a plan to follow. Our trainers on the gym floor help for free.</p></details>
+<details><summary>Where are you?</summary><p>Unit 3, Riverside Retail Park, Nottingham NG2 1RU, with free parking outside.</p></details>
+</div>
+</div></section>
+
+<section class="final"><div class="wrap">
+<h2>Start January <span>for half price</span></h2>
+<p>50% off your first month and no joining fee. 3 month minimum.</p>
+<a class="btn" href="#plans">Choose your plan &rarr;</a>
+</div></section>
+
+<div class="sticky"><span><b>Half price</b> first month<br>No joining fee</span><a class="btn sm" href="#plans">Join now</a></div>
+
+</div>
+
+<script>
+(function(){
+  /* ClubRight join links. Swap the IDs here if the plans change. */
+  var CR='https://basicgym.clubright.co.uk/MemberArea/SetupProspectiveMembership/';
+  var PLANS={
+    monthly:{id:'6b23a153a01b0136c7c067ec',name:'Monthly - January Offer (3 Month)',value:14.00},
+    offpeak:{id:'6b23a1f4a01b0136c7c91a97',name:'Off Peak - January Offer (3 Month)',value:11.00}
+  };
+  /* Carry ad tracking parameters through to ClubRight */
+  var keep=['utm_source','utm_medium','utm_campaign','utm_content','fbclid'];
+  var q=new URLSearchParams(location.search),pass=new URLSearchParams();
+  keep.forEach(function(k){if(q.get(k))pass.set(k,q.get(k));});
+  var qs=pass.toString()?('?'+pass.toString()):'';
+  document.querySelectorAll('.bgj [data-plan]').forEach(function(a){
+    var p=PLANS[a.getAttribute('data-plan')];if(!p)return;
+    a.href=CR+p.id+qs;
+    a.addEventListener('click',function(){
+      window.dataLayer=window.dataLayer||[];
+      window.dataLayer.push({event:'bg_join_click',bg_plan:p.name,bg_value:p.value,bg_currency:'GBP'});
+    });
+  });
+  /* Smooth scroll for in-page links */
+  document.querySelectorAll('.bgj a[href="#plans"]').forEach(function(a){
+    a.addEventListener('click',function(e){var t=document.getElementById('plans');if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
+  });
+})();
+</script>
