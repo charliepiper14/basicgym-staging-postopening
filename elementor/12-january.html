@@ -50,6 +50,8 @@
 .bg-jan ul.ticks li:before{content:"";position:absolute;left:2px;top:11px;width:10px;height:6px;border-left:2.5px solid var(--o);border-bottom:2.5px solid var(--o);transform:rotate(-45deg)}
 .bg-jan .plan .btn{width:100%}
 .bg-jan .small{font-size:13px;color:var(--m);line-height:1.6;margin-top:22px}
+.bg-jan .rolling{margin-top:26px;padding:16px 20px;border:1.5px solid #e6e6e6;border-radius:12px;font-size:15px;line-height:1.55;color:var(--t)}
+.bg-jan .rolling a{color:var(--o);font-weight:800;white-space:nowrap}
 .bg-jan .small a{color:var(--o);font-weight:700}
 .bg-jan .grey{background:var(--g)}
 .bg-jan .why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
@@ -247,6 +249,8 @@
 </div>
 </div>
 
+<p class="rolling">Prefer no minimum term? <b>Monthly rolling is £27.99 a month</b> plus a £14.99 joining fee, 24/7 access. <a data-plan="rolling" href="#">Join Monthly rolling &rarr;</a></p>
+
 <p class="small">January offer for new members only. 50% off your first month and no joining fee. Monthly has a 3 month minimum term, then rolls on monthly at the price shown. Off Peak and Plus are 12 month terms. Payments by Direct Debit. Full terms are on the <a href="https://basicgym.co.uk/club-rules/">club rules</a> page.</p>
 </div></section>
 
@@ -301,7 +305,8 @@
   var PLANS={
     monthly:{id:'6b23a153a01b0136c7c067ec',name:'3 Monthly - January Offer 50',value:14.00},
     plus12:{id:'6b23acc9a01b0136c76d324b',name:'12 Month - Plus 50',value:12.50},
-    offpeak12:{id:'6b1be22a7638d4b4b4337e30',name:'12 Month - Off Peak 50',value:8.99}
+    offpeak12:{id:'6b1be22a7638d4b4b4337e30',name:'12 Month - Off Peak 50',value:8.99},
+    rolling:{id:'6b1aca66856e255c90e45d3d',name:'Monthly',value:42.98,full:true}
   };
   /* The offer plans need the promo code. It rides on the link, so nobody types it. */
   var PROMO='Save50';
@@ -309,10 +314,11 @@
   var keep=['utm_source','utm_medium','utm_campaign','utm_content','fbclid'];
   var q=new URLSearchParams(location.search),pass=new URLSearchParams();
   keep.forEach(function(k){if(q.get(k))pass.set(k,q.get(k));});
-  pass.set('promoCode',PROMO);
-  var qs='?'+pass.toString();
+  var base=pass.toString();
   document.querySelectorAll('.bg-jan [data-plan]').forEach(function(a){
     var p=PLANS[a.getAttribute('data-plan')];if(!p)return;
+    var q2=new URLSearchParams(base); if(!p.full) q2.set('promoCode',PROMO);
+    var qs=q2.toString()?('?'+q2.toString()):'';
     a.href=CR+p.id+qs;
     a.addEventListener('click',function(){
       window.dataLayer=window.dataLayer||[];
