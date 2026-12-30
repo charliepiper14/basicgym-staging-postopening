@@ -296,6 +296,7 @@
       google.maps.importLibrary('places').then(function (lib) {
         G = lib; addr.placeholder = 'Start typing the company or street';
         $('caddrhelp').hidden = false;
+        if (document.activeElement === addr) search();   
       }).catch(function () {});
     };
     window.gm_authFailure = off;
@@ -385,7 +386,7 @@
     else if (e.key === 'Enter') { e.preventDefault(); pick(on < 0 ? 0 : on); }
     else if (e.key === 'Escape') { seq++; close(); }
   });
-  form.addEventListener('focusin', lookup);
+  addr.addEventListener('focus', lookup);   
 
   function fail(html, el) {
     err.innerHTML = html; err.classList.add('show');
