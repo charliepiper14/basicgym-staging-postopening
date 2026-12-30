@@ -114,10 +114,14 @@
 
 .bg-corp .field small[hidden]{display:none}
 .bg-corp .field input:focus{border-color:var(--orange)!important}
-.bg-corp .idpc_af{position:relative}
-.bg-corp .idpc_ul{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);max-height:280px;overflow-y:auto}
-.bg-corp .idpc_ul li{padding:13px 14px;font-size:15px;line-height:1.35;border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink)}
-.bg-corp .idpc_ul li:hover,.bg-corp .idpc_ul li.idpc_active,.bg-corp .idpc_ul li[aria-selected="true"]{background:#FFF1E8}
+.bg-corp .alist{margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);overflow:hidden}
+.bg-corp .alist[hidden]{display:none}
+.bg-corp .alist ul{list-style:none;margin:0;padding:0}
+.bg-corp .alist li{padding:12px 14px;font-size:15px;line-height:1.35;border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink)}
+.bg-corp .alist li b{display:block;font-weight:700}
+.bg-corp .alist li span{display:block;font-size:13px;color:var(--muted)}
+.bg-corp .alist li:hover,.bg-corp .alist li[aria-selected="true"]{background:#FFF1E8}
+.bg-corp .alist .gm{font:400 12px/1 Roboto,Arial,sans-serif;color:#5E5E5E;text-align:right;padding:9px 14px;white-space:nowrap}
 .bg-corp .okmsg{display:none;margin-top:12px;font-size:14px;font-weight:700;color:#1D7A3E}
 .bg-corp .okmsg.show{display:block}
 @media(min-width:881px){.bg-corp .offer-grid{align-items:center}.bg-corp .offer-grid .local-points{margin-top:32px;gap:24px}}
@@ -195,7 +199,7 @@
             <div class="field"><label for="cemail">Email</label><input id="cemail" name="email" type="email" autocomplete="email" required placeholder="jane@email.com"></div>
             <div class="field"><label for="cphone">Mobile</label><input id="cphone" name="phone" type="tel" autocomplete="tel" required placeholder="07123 456789"></div>
             <div class="field"><label for="ccompany">Company name</label><input id="ccompany" name="company" type="text" autocomplete="organization" required placeholder="Where you work"></div>
-            <div class="field"><label for="caddr">Company address</label><input id="caddr" name="company_address" type="text" autocomplete="off" required placeholder="Unit or building, and street" aria-describedby="caddrhelp"><small id="caddrhelp" hidden>Pick it from the list, or just type it in.</small></div>
+            <div class="field"><label for="caddr">Company address</label><input id="caddr" name="company_address" type="text" autocomplete="off" required placeholder="Unit or building, and street" aria-describedby="caddrhelp" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="caddrul"><div id="caddrlist" class="alist" hidden><ul id="caddrul" role="listbox" aria-label="Matching addresses"></ul><div class="gm" translate="no">Google Maps</div></div><small id="caddrhelp" hidden>Pick it from the list, or just type it in.</small></div>
             <div class="field"><label for="cpost">Work postcode</label><input id="cpost" name="work_postcode" type="text" autocomplete="off" autocapitalize="characters" maxlength="10" required placeholder="NG2 1RU" aria-describedby="cposthelp"><small id="cposthelp">Where you work, not your home. For workplaces in NG2 and NG7.</small></div>
             <label class="mkt"><input type="checkbox" name="no_marketing" value="yes"> <span>Tick if you don't want offers and news from BasicGym by email or text. You can also unsubscribe any time.</span></label>
             <button class="submit" type="submit">Continue to secure sign-up &rarr;</button>
@@ -238,52 +242,124 @@
   
   var AREAS     = ['NG2', 'NG7'];   
   var PLAN_LINK = '';        
-
-  var LOOKUP_KEY = '';       
+  var FIRST_PAY = 5.00;      
+  var MAPS_KEY  = 'AIzaSyBh727xiXSsQ6msOFL9atJlFVJ5bmSCWkk';        
+  var ENDPOINT  = 'https://script.google.com/macros/s/AKfycbyfvG7itqRHs_XShGnAMzV0Yvev2_B2DRVIS3f5tfqmhsZ9ilTu1nI3qkhhxHb1rdM9/exec';  
 
   var form = document.getElementById('bgCorpForm');
   if (!form) return;
-  var err = document.getElementById('bgCorpErr'), ok = document.getElementById('bgCorpOk');
-  var post = document.getElementById('cpost');
+  function $(id) { return document.getElementById(id); }
+  var err = $('bgCorpErr'), ok = $('bgCorpOk'), post = $('cpost'), addr = $('caddr'), comp = $('ccompany');
+  var btn = form.querySelector('.submit');
 
-  function area(v) {   
-    var p = String(v).toUpperCase().replace(/[^A-Z0-9]/g, '');
-    var m = p.match(/^([A-Z]{1,2}[0-9][A-Z0-9]?)[0-9][A-Z]{2}$/);
-    return m ? m[1] : null;
-  }
   
-  var addr = document.getElementById('caddr'), comp = document.getElementById('ccompany'), asked = false, picked = '';
+  function tidyPost(v) {
+    var p = String(v).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (p.length < 5 || p.length > 7) return null;
+    var out = p.slice(0, -3), inn = p.slice(-3);
+    inn = inn.charAt(0).replace('O', '0').replace(/[IL]/, '1') + inn.slice(1);
+    if (!/^[A-Z]{1,2}[0-9][A-Z0-9]?$/.test(out) || !/^[0-9][ABD-HJLNP-UW-Z]{2}$/.test(inn)) return null;
+    return out + ' ' + inn;
+  }
+  function tidyText(v) { return String(v).replace(/\s+/g, ' ').replace(/\s+,/g, ',').replace(/^[\s,]+|[\s,]+$/g, ''); }
+  var FULL_POST = /\b[A-Z]{1,2}[0-9][A-Z0-9]?\s*[0-9][ABD-HJLNP-UW-Z]{2}\b/i;
+
+  
+  addr.addEventListener('blur', function () {
+    var v = tidyText(addr.value), m = v.match(FULL_POST);
+    if (m && tidyPost(m[0]) && (!post.value.trim() || tidyPost(post.value) === tidyPost(m[0]))) {
+      post.value = tidyPost(m[0]); post.removeAttribute('aria-invalid');
+      v = tidyText(v.replace(m[0], ''));
+    }
+    addr.value = v;
+  });
+  comp.addEventListener('blur', function () { comp.value = tidyText(comp.value); });
+  post.addEventListener('blur', function () { var p = tidyPost(post.value); if (p) post.value = p; });
+
+  
+  var box = $('caddrlist'), G = null, token = null, seq = 0, timer = 0, hits = [], on = -1, asked = false;
   function lookup() {
-    if (asked || !LOOKUP_KEY) return;
+    if (asked || !MAPS_KEY) return;
     asked = true;
-    var s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/@ideal-postcodes/address-finder-bundled@5.0.15/dist/address-finder.js';
-    s.integrity = 'sha384-F2pyJucqPmWoM4ybG1YFrTuIZU37kH2FmEBxvEiNYRs3MIYIMYiOSvp6MXpEvYU7'; s.crossOrigin = 'anonymous'; s.async = true;
-    s.onload = function () {
-      try {
-        window.IdealPostcodes.AddressFinder.setup({
-          apiKey: LOOKUP_KEY, inputField: '#caddr', outputFields: {},
-          detectCountry: false, defaultCountry: 'GBR', restrictCountries: ['GBR'], hideToolbar: true,
-          onLoaded: function () {
-            addr.placeholder = 'Type company or postcode';
-            document.getElementById('caddrhelp').hidden = false;
-          },
-          onAddressSelected: function (hit) { picked = (hit && hit.suggestion) || ''; },
-          onAddressRetrieved: function (a) {
-            var org = a.organisation_name || '';
-            
-            var parts = picked ? picked.split(', ') : [a.line_1, a.line_2, a.line_3, a.post_town];
-            addr.value = parts.filter(function (x) { return x && x !== org && x !== a.postcode_outward && x !== area(a.postcode || ''); }).join(', ');
-            post.value = a.postcode || '';
-            if (org && !comp.value.trim()) comp.value = org;
-            [addr, post, comp].forEach(function (el) { el.removeAttribute('aria-invalid'); });
-            err.classList.remove('show');
-          }
-        });
-      } catch (e) {}
+    window.bgMapsReady = function () {
+      google.maps.importLibrary('places').then(function (lib) {
+        G = lib; addr.placeholder = 'Start typing the company or street';
+        $('caddrhelp').hidden = false;
+      }).catch(function () {});
     };
+    window.gm_authFailure = off;
+    var s = document.createElement('script');
+    s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(MAPS_KEY) + '&v=weekly&loading=async&language=en-GB&region=GB&callback=bgMapsReady';
+    s.async = true;
     document.head.appendChild(s);
   }
+  function off() { G = null; close(); $('caddrhelp').hidden = true; addr.placeholder = 'Unit or building, and street'; }
+  function close() { box.hidden = true; hits = []; on = -1; addr.setAttribute('aria-expanded', 'false'); addr.removeAttribute('aria-activedescendant'); }
+  function mark(n) {
+    var li = box.querySelectorAll('[role=option]');
+    on = (n + li.length) % li.length;
+    for (var i = 0; i < li.length; i++) li[i].setAttribute('aria-selected', i === on ? 'true' : 'false');
+    addr.setAttribute('aria-activedescendant', li[on].id);
+  }
+  function search() {
+    var q = addr.value.trim(), mine = ++seq;
+    if (!G || q.length < 3) { close(); return; }
+    if (!token) token = new G.AutocompleteSessionToken();
+    G.AutocompleteSuggestion.fetchAutocompleteSuggestions({
+      input: q, sessionToken: token, language: 'en-GB', region: 'gb', includedRegionCodes: ['gb'],
+      locationRestriction: { south: 52.86, west: -1.26, north: 53.02, east: -1.06 }   
+    }).then(function (r) {
+      if (mine !== seq || document.activeElement !== addr) return;
+      hits = (r.suggestions || []).filter(function (x) { return x.placePrediction; }).slice(0, 5);
+      if (!hits.length) { close(); return; }
+      var ul = box.querySelector('ul'); ul.innerHTML = '';
+      hits.forEach(function (h, i) {
+        var p = h.placePrediction, li = document.createElement('li');
+        li.id = 'caddr-' + i; li.setAttribute('role', 'option');
+        var b = document.createElement('b'), t = document.createElement('span');
+        b.textContent = p.mainText ? p.mainText.text : p.text.text;
+        t.textContent = p.secondaryText ? p.secondaryText.text : '';
+        li.appendChild(b); li.appendChild(t);
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        li.addEventListener('click', function () { pick(i); });
+        ul.appendChild(li);
+      });
+      on = -1; box.hidden = false; addr.setAttribute('aria-expanded', 'true');
+    }).catch(function () { if (mine === seq) close(); });
+  }
+  function pick(i) {
+    var pred = hits[i].placePrediction, name = pred.mainText ? pred.mainText.text : '';
+    var place = pred.toPlace(), typed = addr.value;
+    seq++; close(); token = null;
+    place.fetchFields({ fields: ['addressComponents'] }).then(function () {
+      var c = {};
+      (place.addressComponents || []).forEach(function (x) { x.types.forEach(function (t) { if (!c[t]) c[t] = x.longText; }); });
+      var street = tidyText([c.street_number, c.route].filter(Boolean).join(' '));
+      var parts = [c.subpremise, c.premise, street].filter(Boolean), had = parts.join(' ').toLowerCase(), co = comp.value.trim().toLowerCase();
+      
+      var unit = typed.match(/\b(unit|suite|office|block|floor)\s+[a-z]{0,2}\d+[a-z]?\b/i);
+      
+      if (name && !tidyPost(name) && had.indexOf(name.toLowerCase()) < 0 && !(co && name.toLowerCase().indexOf(co) === 0)) parts.unshift(name);
+      if (unit && !c.subpremise && parts.join(' ').toLowerCase().indexOf(unit[0].toLowerCase()) < 0) parts.unshift(unit[0]);
+      var town = c.postal_town || c.locality;
+      addr.value = parts.length ? tidyText(parts.concat(town || []).join(', ')) : '';
+      var full = tidyPost(c.postal_code || '');
+      post.value = full || '';
+      [addr, post].forEach(function (el) { el.removeAttribute('aria-invalid'); });
+      err.classList.remove('show');
+      if (!full) { fail('Please add your full work postcode, like NG2 1RU.', post); }
+      else if (!parts.length) fail('Please add the building or street where you work.', addr);
+    }).catch(function () { addr.focus(); });
+  }
+  addr.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(search, 250); });
+  addr.addEventListener('blur', function () { clearTimeout(timer); seq++; close(); });
+  addr.addEventListener('keydown', function (e) {
+    if (box.hidden) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); mark(on + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); mark(on < 0 ? hits.length - 1 : on - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); pick(on < 0 ? 0 : on); }
+    else if (e.key === 'Escape') { seq++; close(); }
+  });
   form.addEventListener('focusin', lookup);
 
   function fail(html, el) {
@@ -298,12 +374,36 @@
     for (var i = 0; i < req.length; i++) {
       if (!req[i].value.trim() || !req[i].checkValidity()) { fail('Please check: ' + form.querySelector('label[for="' + req[i].id + '"]').textContent.toLowerCase() + '.', req[i]); return; }
     }
-    var a = area(post.value);
-    if (!a) { fail('Please enter your full work postcode, like NG2 1RU.', post); return; }
-    if (AREAS.indexOf(a) < 0) { fail('Sorry, this price is only for people who work near the gym. <a href="https://basicgym.co.uk/january/">See our January offer</a>.', post); return; }
-    if (!PLAN_LINK) { ok.textContent = 'Preview only: nothing was sent. On the live page, ClubRight sign-up opens here.'; ok.classList.add('show'); return; }
+    if (!/[a-z]{3}/i.test(addr.value) || /^nottingham$/i.test(tidyText(addr.value))) { fail('Please add the building or street where you work.', addr); return; }
+    var full = tidyPost(post.value);
+    if (!full) { fail('Please enter your full work postcode, like NG2 1RU.', post); return; }
+    post.value = full; addr.value = tidyText(addr.value); comp.value = tidyText(comp.value);
+    if (AREAS.indexOf(full.split(' ')[0]) < 0) { fail('Sorry, this price is only for people who work near the gym. <a href="https://basicgym.co.uk/january/">See our January offer</a>.', post); return; }
+
+    if (window.BG_STAGING) { ok.textContent = 'Preview only: nothing was sent. On the live page, ClubRight sign-up opens here.'; ok.classList.add('show'); return; }
+    if (PLAN_LINK.indexOf('https://basicgym.clubright.co.uk/') !== 0) { fail('Online sign-up for this offer opens soon. Please email <a href="mailto:info@basicgym.co.uk">info@basicgym.co.uk</a>.'); return; }
+
+    var label = btn.innerHTML;
+    btn.disabled = true; btn.textContent = 'One moment...';
+    var email = $('cemail').value.trim().toLowerCase();
+    var fd = new FormData(form);
+    fd.append('event_id', 'corp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10));
+    fd.append('source', 'corporate-local-workers');
+    fd.append('offer', 'corporate-5');
+    fd.append('plan', 'corporate');
+    fd.append('page', location.href);
+    fd.append('ts', new Date().toISOString());
+    try {
+      if (!(navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, fd))) fetch(ENDPOINT, { method: 'POST', body: fd, mode: 'no-cors', keepalive: true });
+    } catch (e2) {}
     
-    window.location.href = PLAN_LINK;
+    try {
+      localStorage.setItem('bg_join_lead', JSON.stringify({ e: email, t: Date.now() }));
+      localStorage.setItem('bg_join_value', JSON.stringify({ v: FIRST_PAY, t: Date.now() }));
+    } catch (e3) {}
+    
+    setTimeout(function () { window.location.href = PLAN_LINK; }, 350);
+    setTimeout(function () { btn.disabled = false; btn.innerHTML = label; }, 8000);   
   });
 })();
 </script>
