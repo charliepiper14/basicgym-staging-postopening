@@ -124,7 +124,14 @@
 .bg-corp .alist .gm{font:400 12px/1 Roboto,Arial,sans-serif;color:#5E5E5E;text-align:right;padding:9px 14px;white-space:nowrap}
 .bg-corp .okmsg{display:none;margin-top:12px;font-size:14px;font-weight:700;color:#1D7A3E}
 .bg-corp .okmsg.show{display:block}
-@media(min-width:881px){.bg-corp .offer-grid{align-items:center}.bg-corp .offer-grid .local-points{margin-top:32px;gap:24px}}
+.bg-corp .offer-photo{display:none}
+
+@media(min-width:881px){.bg-corp .sec--offer{padding:56px 0}
+.bg-corp .offer-grid{align-items:stretch}
+.bg-corp .offer-grid>div:first-child{display:flex;flex-direction:column}
+.bg-corp .offer-grid .local-points{margin-top:24px;gap:18px}
+.bg-corp .offer-photo{display:block;position:relative;flex:1 1 0;min-height:220px;margin-top:28px;border-radius:16px;overflow:hidden;background:var(--cream)}
+.bg-corp .offer-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}}
 @media(max-width:880px){.bg-corp .offer-grid{grid-template-columns:1fr;gap:34px}.bg-corp .offer-grid .formcard{order:-1;padding:22px 18px}}
 @media(max-width:420px){.bg-corp .row2{grid-template-columns:1fr;gap:0}}
 @media(max-width:860px){.bg-corp{padding-bottom:0}}
@@ -171,7 +178,7 @@
     </div></div>
   </section>
 
-  <section class="sec">
+  <section class="sec sec--offer">
     <div class="wrap">
       <div class="offer-grid">
         <div>
@@ -182,6 +189,7 @@
             <div class="lp"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/></svg></div><div><h4>1. Fill in the form</h4><p>Add your company name, address and postcode.</p></div></div>
             <div class="lp"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><div><h4>2. Pay &pound;5 online</h4><p>You finish joining on our secure sign-up page.</p></div></div>
           </div>
+          <div class="offer-photo"><img src="https://res.cloudinary.com/dcnabm5nc/image/upload/c_fill,g_auto,ar_4:3,w_1100,f_auto,q_auto/v1782298987/basicgymfreeweights_hevkjg.png" alt="Dumbbells and gym machines at BasicGym Riverside" loading="lazy" decoding="async"></div>
         </div>
 
         <div class="formcard" id="corp-form">
@@ -196,8 +204,10 @@
               <div class="field"><label for="cfname">First name</label><input id="cfname" name="first_name" type="text" autocomplete="given-name" required placeholder="Jane"></div>
               <div class="field"><label for="clname">Last name</label><input id="clname" name="last_name" type="text" autocomplete="family-name" required placeholder="Smith"></div>
             </div>
+            <div class="row2">
             <div class="field"><label for="cemail">Email</label><input id="cemail" name="email" type="email" autocomplete="email" required placeholder="jane@email.com"></div>
             <div class="field"><label for="cphone">Mobile</label><input id="cphone" name="phone" type="tel" autocomplete="tel" required placeholder="07123 456789"></div>
+            </div>
             <div class="field"><label for="ccompany">Company name</label><input id="ccompany" name="company" type="text" autocomplete="organization" required placeholder="Where you work"></div>
             <div class="field"><label for="caddr">Company address</label><input id="caddr" name="company_address" type="text" autocomplete="off" required placeholder="Unit or building, and street" aria-describedby="caddrhelp" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="caddrul"><div id="caddrlist" class="alist" hidden><ul id="caddrul" role="listbox" aria-label="Matching addresses"></ul><div class="gm" translate="no">Google Maps</div></div><small id="caddrhelp" hidden>Pick it from the list, or just type it in.</small></div>
             <div class="field"><label for="cpost">Work postcode</label><input id="cpost" name="work_postcode" type="text" autocomplete="off" autocapitalize="characters" maxlength="10" required placeholder="NG2 1RU" aria-describedby="cposthelp"><small id="cposthelp">Where you work, not your home. For workplaces in NG2 and NG7.</small></div>
