@@ -278,6 +278,7 @@
 
   
   var box = $('caddrlist'), G = null, token = null, seq = 0, timer = 0, hits = [], on = -1, asked = false;
+  var autoPost = '', autoCo = '', autoAddr = '';   
   function lookup() {
     if (asked || !MAPS_KEY) return;
     asked = true;
@@ -332,6 +333,7 @@
     var place = pred.toPlace(), typed = addr.value;
     seq++; close(); token = null;
     place.fetchFields({ fields: ['addressComponents'] }).then(function () {
+      forget();
       var c = {};
       (place.addressComponents || []).forEach(function (x) { x.types.forEach(function (t) { if (!c[t]) c[t] = x.longText; }); });
       var street = tidyText([c.street_number, c.route].filter(Boolean).join(' '));
@@ -339,19 +341,32 @@
       
       var unit = typed.match(/\b(unit|suite|office|block|floor)\s+[a-z]{0,2}\d+[a-z]?\b/i);
       
+      
+      var types = pred.types || [];
+      if (!co && types.indexOf('establishment') >= 0 && !types.some(function (t) { return /^(shopping_mall|parking|parking_lot|bus_station|bus_stop|train_station|transit_station)$/.test(t); })) {
+        comp.value = autoCo = name.split(' - ')[0]; co = autoCo.toLowerCase(); comp.removeAttribute('aria-invalid');
+      }
       if (name && !tidyPost(name) && had.indexOf(name.toLowerCase()) < 0 && !(co && name.toLowerCase().indexOf(co) === 0)) parts.unshift(name);
       if (unit && !c.subpremise && parts.join(' ').toLowerCase().indexOf(unit[0].toLowerCase()) < 0) parts.unshift(unit[0]);
       var town = c.postal_town || c.locality;
       addr.value = parts.length ? tidyText(parts.concat(town || []).join(', ')) : '';
       var full = tidyPost(c.postal_code || '');
-      post.value = full || '';
+      post.value = autoPost = full || ''; autoAddr = addr.value;
       [addr, post].forEach(function (el) { el.removeAttribute('aria-invalid'); });
       err.classList.remove('show');
       if (!full) { fail('Please add your full work postcode, like NG2 1RU.', post); }
       else if (!parts.length) fail('Please add the building or street where you work.', addr);
     }).catch(function () { addr.focus(); });
   }
-  addr.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(search, 250); });
+  
+  function forget() {
+    if (autoPost && post.value === autoPost) post.value = '';
+    if (autoCo && comp.value === autoCo) comp.value = '';
+    autoPost = autoCo = autoAddr = '';
+  }
+  post.addEventListener('input', function () { autoPost = ''; });
+  comp.addEventListener('input', function () { autoCo = ''; });
+  addr.addEventListener('input', function () { if (autoAddr && addr.value.indexOf(autoAddr) < 0) forget(); clearTimeout(timer); timer = setTimeout(search, 250); });
   addr.addEventListener('blur', function () { clearTimeout(timer); seq++; close(); });
   addr.addEventListener('keydown', function (e) {
     if (box.hidden) return;
@@ -366,7 +381,7 @@
     err.innerHTML = html; err.classList.add('show');
     if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); }
   }
-  form.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); });
+  form.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); ok.classList.remove('show'); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     err.classList.remove('show'); ok.classList.remove('show');
